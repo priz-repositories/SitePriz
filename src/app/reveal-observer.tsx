@@ -4,23 +4,17 @@ import { useEffect } from "react";
 export default function RevealObserver() {
   useEffect(() => {
     // reduced-motion: o CSS troca o slide por um fade curto, sem deslocamento
-    const reveal = (selector: string, threshold: number) => {
-      const observer = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-in");
-              observer.unobserve(entry.target);
-            }
-          }),
-        { threshold }
-      );
-      document.querySelectorAll<HTMLElement>(selector).forEach((el) => observer.observe(el));
-      return observer;
-    };
-
-    const simple = reveal("[data-reveal]", 0.12);
-    const stagger = reveal("[data-reveal-stagger]", 0.08);
+    const simple = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            simple.unobserve(entry.target);
+          }
+        }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => simple.observe(el));
 
     // animações decorativas ([data-anim]) pausam quando saem da tela
     const pauser = new IntersectionObserver((entries) =>
@@ -30,7 +24,6 @@ export default function RevealObserver() {
 
     return () => {
       simple.disconnect();
-      stagger.disconnect();
       pauser.disconnect();
     };
   }, []);

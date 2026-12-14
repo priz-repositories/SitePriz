@@ -15,7 +15,7 @@ export default function Footer() {
           <b>Explorar</b>
           <Link href="/sobre">Sobre a Priz</Link>
           <Link href="/contato">Falar com a Priz</Link>
-          <Link href="/#solucoes">Serviços</Link>
+          <Link href="/#solucoes">Soluções</Link>
           <Link href="/#projetos">Projetos</Link>
           <Link href="/#precos">Valores</Link>
           <Link href="/#processo">Como funciona</Link>
@@ -43,8 +43,9 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 Priz Solutions. Todos os direitos reservados.</span>
-        <span>Presença digital & infraestrutura para projetos independentes.</span>
+        {/* TODO: incluir razão social e CNPJ quando houver */}
+        <span>© 2026 Priz · Florianópolis/SC. Todos os direitos reservados.</span>
+        <span>Sistemas sob medida e sites para pequenos negócios.</span>
       </div>
     </footer>
   );

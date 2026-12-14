@@ -7,39 +7,52 @@ import Link from "next/link";
 /* ── Soluções & Cosmologias ───────────────────────── */
 const solutions = [
   {
-    id: "sites",
-    title: "Sites",
-    tag: "3 Modalidades & Ajustes",
+    id: "agenda",
+    benefit: "Menos faltas e menos tempo respondendo mensagens.",
+    title: "Agendamento online",
+    tag: "Clínicas, salões e consultórios",
     cosmicType: "jupiter",
-    text: "Criamos páginas diretas, sites institucionais completos ou projetos personalizados. Também fazemos manutenção e alterações mensais para quem precisa manter o site sempre atualizado.",
+    text: "Seus clientes escolhem o melhor horário por um link, recebem lembretes automáticos e você acompanha toda a agenda em um painel organizado. Menos tempo dedicado a mensagens e menos faltas.",
   },
   {
-    id: "google",
-    title: "Google Meu Negócio",
-    tag: "Ajuste, Criação & Atualização",
+    id: "servicos",
+    benefit: "Clientes informados sem precisar ligar.",
+    title: "Acompanhamento de serviços",
+    tag: "Assistências técnicas, oficinas e prestadores",
     cosmicType: "network",
-    text: "Criamos sua ficha do zero, arrumamos informações desatualizadas e mantemos fotos, horários e catálogo em dia para clientes encontrarem você no Google e no Maps.",
+    text: "Um painel com cada ordem de serviço, o responsável e a etapa em que se encontra. O cliente consulta o andamento por um link, com mais transparência e menos ligações.",
   },
   {
-    id: "instagram",
-    title: "Instagram",
-    tag: "Identidade Visual & Gestão",
+    id: "pedidos",
+    benefit: "Estoque e vendas sob controle, sem planilhas.",
+    title: "Gestão de pedidos e estoque",
+    tag: "Lojas e pequenos comércios",
     cosmicType: "saturn",
-    text: "Organizamos bio, destaques e paleta de cores do perfil. Também cuidamos da rotina da conta: criamos posts e reels, passamos ideias de stories e respondemos comentários e mensagens no direct.",
+    text: "Produtos, entradas, saídas e pedidos reunidos em um só lugar, acessível pelo celular ou pelo computador. Você acompanha vendas e reposições sem depender de planilhas.",
   },
   {
-    id: "automacao",
-    title: "Automações",
-    tag: "Scripts, n8n & IA",
+    id: "orcamentos",
+    benefit: "Orçamentos padronizados em poucos minutos.",
+    title: "Orçamentos profissionais",
+    tag: "Prestadores de serviço",
     cosmicType: "pulsar",
-    text: "Automatizamos tarefas repetitivas usando scripts em código, fluxos no n8n e inteligência artificial. Conectamos formulários, planilhas, e-mails e WhatsApp para poupar trabalho manual.",
+    text: "Você seleciona os itens e o sistema calcula e gera o orçamento com a identidade visual da sua empresa, pronto para envio. Todo o histórico fica disponível para consulta.",
   },
   {
-    id: "servidores",
-    title: "Servidores",
-    tag: "Web, Jogos, Self-Hosting & Hardening",
+    id: "site",
+    benefit: "Encontrado por quem procura na sua região.",
+    title: "Site institucional",
+    tag: "Presença no Google e na internet",
+    cosmicType: "solar",
+    text: "Um site que apresenta o seu negócio com clareza: serviços, fotos, localização e contato. Incluímos a organização do seu perfil no Google para que novos clientes encontrem você na sua região.",
+  },
+  {
+    id: "outra",
+    benefit: "Uma solução pensada para a sua operação.",
+    title: "Projetos sob medida",
+    tag: "Necessidades específicas",
     cosmicType: "blackhole",
-    text: "Subimos servidores web para hospedar aplicações, servidores dedicados de jogos (Minecraft, FiveM e outros), ambientes privados de self-hosting e fazemos hardening de segurança no Linux.",
+    text: "Se a sua necessidade não está entre os exemplos acima, conte-nos sobre ela. Avaliamos sem compromisso e indicamos a solução mais adequada, inclusive quando a melhor resposta for algo mais simples que um sistema.",
   },
 ];
 
@@ -133,6 +146,22 @@ export function CelestialViewer({ activeType }: { activeType: string }) {
   );
 }
 
+/* link principal de cada solução + exemplo ao vivo quando existe */
+function SolutionLinks({ id }: { id: string }) {
+  return (
+    <div className="stage-links">
+      <Link className="arrow-link" href="/contato">
+        Solicitar diagnóstico gratuito <span>↗</span>
+      </Link>
+      {id === "agenda" && (
+        <Link className="arrow-link is-secondary" href="/demo/agenda">
+          Ver exemplo de agenda <span>↗</span>
+        </Link>
+      )}
+    </div>
+  );
+}
+
 export default function Solutions() {
   const [selectedSolutionId, setSelectedSolutionId] = useState(solutions[0].id);
   const activeSolution = solutions.find((s) => s.id === selectedSolutionId) ?? solutions[0];
@@ -140,9 +169,8 @@ export default function Solutions() {
   return (
     <section id="solucoes" className="solutions">
       <div className="section-heading" data-reveal>
-        <p className="eyebrow">Serviços</p>
         <h2>
-          Escolha o que precisa <em>resolver agora.</em>
+          Soluções para a rotina de <em>clínicas, salões e oficinas.</em>
         </h2>
       </div>
       <div className="solution-explorer" data-reveal data-anim>
@@ -151,6 +179,7 @@ export default function Solutions() {
           {solutions.map((item) => (
             <button
               key={item.id}
+              id={`solution-tab-${item.id}`}
               role="tab"
               aria-selected={item.id === selectedSolutionId}
               aria-controls="solution-panel"
@@ -167,14 +196,13 @@ export default function Solutions() {
         </div>
 
         {/* Estágio com visualizador cósmico que se transforma organicamente */}
-        <article className="solution-stage" id="solution-panel" role="tabpanel">
+        <article className="solution-stage" id="solution-panel" role="tabpanel" aria-labelledby={`solution-tab-${activeSolution.id}`}>
           <div className="stage-content swap-in" key={activeSolution.id}>
             <span className="stage-tag">{activeSolution.tag}</span>
             <h3>{activeSolution.title}</h3>
+            <p className="stage-benefit">{activeSolution.benefit}</p>
             <p>{activeSolution.text}</p>
-            <Link className="arrow-link" href="/contato">
-              Pedir uma proposta <span>↗</span>
-            </Link>
+            <SolutionLinks id={activeSolution.id} />
           </div>
 
           {/* O sistema cósmico fluido */}
@@ -196,6 +224,7 @@ export default function Solutions() {
                 className="sol-drawer-header"
                 onClick={() => setSelectedSolutionId(isOpen ? "" : item.id)}
                 aria-expanded={isOpen}
+                aria-controls={`sol-body-${item.id}`}
               >
                 <div className="sol-drawer-meta">
                   <span className="sol-drawer-num">0{idx + 1}.</span>
@@ -206,14 +235,13 @@ export default function Solutions() {
                 </span>
               </button>
 
-              <div className="sol-drawer-body">
+              <div className="sol-drawer-body" id={`sol-body-${item.id}`} inert={!isOpen}>
                 <div className="sol-drawer-inner">
                   <div className="sol-drawer-content">
                     <span className="stage-tag">{item.tag}</span>
+                    <p className="stage-benefit">{item.benefit}</p>
                     <p>{item.text}</p>
-                    <Link className="arrow-link" href="/contato">
-                      Pedir uma proposta <span>↗</span>
-                    </Link>
+                    <SolutionLinks id={item.id} />
                   </div>
                   {isOpen && (
                     <div className="sol-drawer-celestial">

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Quem somos",
   alternates: { canonical: "/sobre" },
   description:
-    "Estúdio independente de desenvolvimento e presença digital em Florianópolis. Soluções diretas, contato sem intermediários e transparência total.",
+    "Estúdio independente de Florianópolis que desenvolve sistemas sob medida e sites para pequenos negócios, com atendimento próximo e transparência.",
 };
 
 export default function SobrePage() {
@@ -14,10 +14,10 @@ export default function SobrePage() {
     <main className="subpage-container">
       <div className="subpage-header">
         <p className="eyebrow">Quem está por trás</p>
-        <h1 className="subpage-title">A parte técnica do seu negócio, sem agência no meio.</h1>
+        <h1 className="subpage-title">Tecnologia sob medida, com atendimento próximo.</h1>
         <p className="subpage-lead">
-          Estúdio independente em Florianópolis. Sites, Google, Instagram, automações e
-          servidores feitos por quem você fala direto no WhatsApp, Instagram ou e-mail.
+          Somos um estúdio independente de Florianópolis que desenvolve sistemas e sites para
+          pequenos negócios, com contato direto com quem cuida do seu projeto.
         </p>
       </div>
 
@@ -25,20 +25,40 @@ export default function SobrePage() {
         <section className="subpage-section">
           <h2>Por que a Priz existe?</h2>
           <p>
-            Agências cobram caro pra pagar estrutura pesada. Plataformas genéricas te largam
-            sozinho na hora de apontar um domínio ou resolver um erro técnico.
-            A Priz trabalha de forma independente, com preço justo e sem enrolar.
+            Muitos pequenos negócios ficam entre duas opções pouco adequadas: agências com custos
+            elevados ou plataformas genéricas que não oferecem acompanhamento quando surge uma
+            dúvida técnica. A Priz nasceu para oferecer um caminho equilibrado: soluções feitas
+            para a sua rotina, com valores justos e atendimento próximo. Na prática, isso significa
+            valores publicados no site, escopo definido por escrito e prévia antes da entrada.
           </p>
         </section>
 
         <section className="subpage-section">
           <h2>Quem faz a Priz</h2>
           <ul className="subpage-list">
-            {team.map((person, i) => (
-              <li key={person.name}>
-                <span className="check">0{i + 1}.</span>
+            {team.map((person) => (
+              <li key={person.name} style={{ alignItems: "center", gap: 16 }}>
+                {/* monograma até termos fotos da equipe */}
+                <span
+                  aria-hidden
+                  style={{
+                    flex: "none",
+                    display: "grid",
+                    placeItems: "center",
+                    width: 56,
+                    height: 56,
+                    borderRadius: "50%",
+                    border: "1px solid var(--line)",
+                    background: "radial-gradient(circle at 30% 30%, rgba(240,240,234,.14), transparent 70%)",
+                    fontFamily: "var(--display)",
+                    fontSize: "1.5rem",
+                    color: "var(--ink)",
+                  }}
+                >
+                  {person.name[0]}
+                </span>
                 <span>
-                  <strong>{person.name}</strong>, {person.role.toLowerCase()}.{" "}
+                  <strong>{person.name}</strong>, {person.role.toLowerCase()}. {person.bio}{" "}
                   <a href={person.linkedin} target="_blank" rel="noreferrer">
                     LinkedIn ↗
                   </a>
@@ -54,29 +74,29 @@ export default function SobrePage() {
             <li>
               <span className="check">01.</span>
               <span>
-                <strong>Sem enrolação:</strong> Explicamos tudo em português claro. Zero jargão
-                pra parecer inteligente.
+                <strong>Clareza:</strong> Explicamos cada etapa em linguagem simples, sem termos
+                técnicos desnecessários.
               </span>
             </li>
             <li>
               <span className="check">02.</span>
               <span>
-                <strong>Só o que resolve:</strong> Não empurramos ferramentas caras. Começamos
-                pelo que traz resultado agora.
+                <strong>Foco no essencial:</strong> Começamos pelo que traz resultado, sem
+                ferramentas ou custos supérfluos.
               </span>
             </li>
             <li>
               <span className="check">03.</span>
               <span>
-                <strong>Tudo no seu nome:</strong> Domínios, servidores e contas são seus. Você
-                fica conosco pela qualidade, não por obrigação.
+                <strong>Tudo em seu nome:</strong> Domínios e contas pertencem a você. Nosso
+                compromisso é com a qualidade do trabalho, não com contratos que prendem.
               </span>
             </li>
             <li>
               <span className="check">04.</span>
               <span>
-                <strong>Preços públicos:</strong> Os valores de partida estão no site. Sem
-                surpresas.
+                <strong>Transparência:</strong> Os valores de referência estão publicados no site, e
+                o orçamento final é sempre formalizado por escrito.
               </span>
             </li>
           </ul>
@@ -85,18 +105,18 @@ export default function SobrePage() {
         <section className="subpage-section">
           <h2>Onde estamos</h2>
           <p>
-            Florianópolis, SC. Atendimento remoto pra todo o Brasil, tudo alinhado por
-            WhatsApp, direct ou e-mail.
+            Florianópolis, SC. Atendemos presencialmente na Grande Florianópolis e remotamente
+            em todo o Brasil, por WhatsApp, Instagram ou e-mail, com resposta em até 1 dia útil.
           </p>
         </section>
 
         <div className="subpage-cta-box">
-          <h3>Tem um projeto pra tirar do papel?</h3>
+          <h3>Conte-nos sobre o seu negócio.</h3>
           <p>
-            Escolha seu canal preferido (WhatsApp, Instagram ou e-mail) e mande uma mensagem.
+            Escolha o canal de sua preferência e envie uma mensagem. Retornaremos o quanto antes.
           </p>
           <Link className="button button-light" href="/contato">
-            Conversar com a Priz <span>↗</span>
+            Solicitar diagnóstico gratuito <span>↗</span>
           </Link>
         </div>
       </div>

@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { instagram } from "./contact";
 
 const navItems = [
-  { href: "/#solucoes", id: "solucoes", label: "Serviços" },
+  { href: "/#solucoes", id: "solucoes", label: "Soluções" },
   { href: "/#projetos", id: "projetos", label: "Projetos" },
   { href: "/#precos",   id: "precos",   label: "Preços" },
   { href: "/#processo", id: "processo", label: "Processo" },
@@ -101,7 +101,7 @@ export default function SiteNav() {
           ×
         </button>
         <div className="mobile-drawer-links">
-          <Link href="/#solucoes">Serviços</Link>
+          <Link href="/#solucoes">Soluções</Link>
           <Link href="/#projetos">Projetos</Link>
           <Link href="/#precos">Preços</Link>
           <Link href="/#processo">Processo</Link>

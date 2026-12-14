@@ -7,7 +7,7 @@ import Pricing from "./home/pricing";
 import Process from "./home/process";
 import Faq from "./home/faq";
 import type { Metadata } from "next";
-import { email, instagram, site, team } from "./contact";
+import { email, instagram, phoneIntl, site, team, whatsapp } from "./contact";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -18,10 +18,13 @@ const jsonLd = {
   url: site,
   logo: `${site}/priz-logo.svg`,
   email,
-  telephone: "+55 48 9635-6844",
+  telephone: phoneIntl,
   sameAs: [instagram],
   address: { "@type": "PostalAddress", addressLocality: "Florianópolis", addressRegion: "SC", addressCountry: "BR" },
-  areaServed: { "@type": "Country", name: "Brasil" },
+  areaServed: [
+    { "@type": "City", name: "Florianópolis" },
+    { "@type": "AdministrativeArea", name: "Grande Florianópolis" },
+  ],
   employee: team.map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.role, sameAs: p.linkedin })),
 };
 
@@ -33,30 +36,30 @@ export default function Home() {
       <main id="top">
         <Hero />
         <Solutions />
-        <Projects />
-        <Pricing />
         <Process />
+        <Pricing />
+        <Projects />
 
         <Faq />
 
         {/* ── CONTATO FINAL ── */}
         <section id="contato" className="closing" data-reveal>
-          <p className="eyebrow">Próximo Passo</p>
+          <p className="eyebrow">Próximo passo</p>
           <h2>
-            Vamos colocar o seu projeto <em>no ar?</em>
+            Conte-nos o que consome <em>o tempo do seu negócio.</em>
           </h2>
           <p>
-            Um projeto pontual ou alguém cuidando do Instagram, do site, do Google e dos servidores
-            todo mês. Ainda não sabe o que precisa? Conte o que você faz e a gente diz o que vale
-            fazer primeiro, por WhatsApp, direct ou e-mail.
+            O diagnóstico é gratuito e sem compromisso. A partir dele, indicamos a solução mais
+            adequada, com prazos e valores definidos por escrito. Respondemos em até 1 dia útil,
+            por WhatsApp, Instagram ou e-mail.
           </p>
           <div className="closing-actions">
             <Link className="button button-light" href="/contato">
-              Falar sobre meu projeto <span>↗</span>
+              Solicitar diagnóstico gratuito <span>↗</span>
             </Link>
-            <Link className="button button-quiet" href="/contato">
-              Quero acompanhamento mensal <span>↗</span>
-            </Link>
+            <a className="button button-quiet" href={whatsapp} target="_blank" rel="noreferrer">
+              Conversar pelo WhatsApp <span>↗</span>
+            </a>
           </div>
         </section>
       </main>

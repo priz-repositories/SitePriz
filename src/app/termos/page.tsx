@@ -3,39 +3,41 @@ import Link from "next/link";
 import { email, instagram } from "../contact";
 
 export const metadata: Metadata = {
-  title: "Termos de Serviço & Privacidade",
+  title: "Termos de serviço",
   alternates: { canonical: "/termos" },
   description:
-    "Transparência, modelo de pagamento seguro e respeito total aos seus dados e acessos.",
+    "Escopo combinado por escrito, pagamento em duas etapas e regras de saída claras para sistemas sob medida e sites da Priz.",
 };
 
 const whatsapp =
-  "https://wa.me/554896356844?text=Ol%C3%A1%2C%20estou%20vendo%20os%20termos%20da%20Priz%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida.";
+  "https://wa.me/5548996356844?text=Ol%C3%A1%2C%20estou%20vendo%20os%20termos%20da%20Priz%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida.";
 
 export default function TermosPage() {
   return (
     <main className="subpage-container">
       <div className="subpage-header">
-        <p className="eyebrow">Transparência & Segurança</p>
-        <h1 className="subpage-title">Termos de Serviço & Privacidade</h1>
+        <p className="eyebrow">Transparência</p>
+        <h1 className="subpage-title">Termos de serviço</h1>
         <p className="subpage-lead">
-          Escopo combinado por escrito, pagamento seguro e tudo que for criado 100% no seu nome.
+          Escopo combinado por escrito, pagamento em duas etapas e regras de saída claras.
+          Atualizado em 25 de novembro de 2026.
         </p>
       </div>
 
       <div className="subpage-body">
         {/* Seção 1 */}
         <section className="subpage-section">
-          <h2>1. Como atuamos</h2>
+          <h2>1. Quem somos e o que fazemos</h2>
+          {/* TODO: incluir razão social e CNPJ quando houver */}
           <p>
-            A Priz é um estúdio independente de desenvolvimento e presença digital em
-            Florianópolis (SC). Atendemos negócios, autônomos e criadores de forma remota em
-            qualquer lugar do Brasil.
+            Priz · Florianópolis/SC. A Priz desenvolve sistemas sob medida e sites para pequenos
+            negócios, com atendimento presencial na Grande Florianópolis e remoto em todo o
+            Brasil.
           </p>
           <p>
-            Criamos e ajustamos sites, fichas no Google Meu Negócio, perfis no Instagram,
-            automações e servidores Linux. Sem intermediários: você fala direto com quem
-            executa o trabalho.
+            Os sistemas atendem a rotinas como agendamento, acompanhamento de serviços, pedidos
+            e estoque e orçamentos. Os sites institucionais apresentam o seu negócio e ajudam
+            clientes a encontrá-lo. Você fala diretamente com quem executa o trabalho.
           </p>
         </section>
 
@@ -43,47 +45,62 @@ export default function TermosPage() {
         <section className="subpage-section">
           <h2>2. Pagamentos e prazos</h2>
           <div className="subpage-card">
-            <h3>Serviços pontuais (Sites, perfis, Google e automações)</h3>
+            <h3>Implantação</h3>
             <p>
-              Modelo <strong>50/50</strong>: 50% de entrada para iniciar o trabalho e os 50%
-              restantes só depois que você testar e aprovar tudo pronto.
+              Pagamento em duas etapas: <strong>50% na aprovação da proposta</strong> e{" "}
+              <strong>50% na entrega aprovada</strong>, depois que você testar e confirmar que
+              tudo funciona conforme o combinado.
             </p>
           </div>
           <div className="subpage-card">
-            <h3>Serviços mensais (Instagram, manutenção e servidores)</h3>
+            <h3>Mensalidade</h3>
             <p>
-              Mensalidade fixa a cada 30 dias. <strong>Sem fidelidade e sem multa:</strong> você
-              pode cancelar ou pausar no fim de qualquer ciclo avisando no WhatsApp.
+              Cobre hospedagem, backups, segurança, correções e até 30 minutos por mês de
+              pequenos ajustes. <strong>Sem fidelidade e sem multa:</strong> você pode cancelar a
+              qualquer momento, avisando pelo canal de sua preferência.
             </p>
           </div>
         </section>
 
         {/* Seção 3 */}
         <section className="subpage-section">
-          <h2>3. Contas e acessos (Zero Lock-in)</h2>
-          <p>
-            Você nunca fica dependente da gente para manter o seu negócio funcionando:
-          </p>
+          <h2>3. Dados, arquivos e saída</h2>
+          <p>Você nunca fica sem acesso às informações do seu negócio:</p>
           <ul className="subpage-list">
             <li>
               <span className="check">✓</span>
               <span>
-                <strong>Titularidade sua:</strong> Domínios, servidores, Google e redes sociais
-                são registrados no seu nome e CPF/CNPJ.
+                <strong>Dados são seus:</strong> os dados do seu negócio podem ser exportados a
+                qualquer momento.
               </span>
             </li>
             <li>
               <span className="check">✓</span>
               <span>
-                <strong>Acessos entregues:</strong> Finalizado o projeto, passamos todas as senhas,
-                arquivos e acessos administrativos.
+                <strong>Sites institucionais:</strong> os arquivos do site são entregues a você
+                em caso de saída.
               </span>
             </li>
             <li>
               <span className="check">✓</span>
               <span>
-                <strong>Sem taxa de saída:</strong> Não cobramos nada para liberar arquivos ou
-                migrar serviços se você preferir cuidar por conta própria depois.
+                <strong>Sistemas:</strong> funcionam sobre uma base desenvolvida pela Priz e
+                ficam disponíveis enquanto a mensalidade estiver ativa. Ao cancelar, entregamos
+                todos os seus dados em planilha.
+              </span>
+            </li>
+            <li>
+              <span className="check">✓</span>
+              <span>
+                <strong>Domínio próprio:</strong> fica sempre registrado em seu nome.
+              </span>
+            </li>
+            <li>
+              <span className="check">✓</span>
+              <span>
+                <strong>Endereço provisório gratuito</strong> (como suaempresa.priz.com.br):
+                após a saída, redireciona para o seu novo endereço por 90 dias. A Priz pode
+                retirá-lo do ar em caso de inadimplência ou uso indevido.
               </span>
             </li>
           </ul>
@@ -91,14 +108,19 @@ export default function TermosPage() {
 
         {/* Seção 4 */}
         <section className="subpage-section">
-          <h2>4. Aprovação e ajustes</h2>
+          <h2>4. Aprovação, ajustes e atendimento</h2>
           <p>
-            Nada vai ao ar sem o seu aval. Mostramos prévias navegáveis de sites, artes de posts
-            ou fluxos de teste de automações antes de publicar.
+            Nada é publicado sem o seu aval. Apresentamos prévias navegáveis antes de colocar o
+            trabalho no ar.
           </p>
           <p>
-            Os ajustes combinados no início estão inclusos até o alinhamento final. Novas funções
-            que fujam do combinado original são orçadas à parte com você antes de fazer.
+            Os ajustes combinados no início estão inclusos até o alinhamento final. Novas
+            funcionalidades que fujam do combinado são orçadas à parte e iniciadas somente após
+            a sua aprovação.
+          </p>
+          <p>
+            Respondemos em até 1 dia útil. Se o seu sistema ficar fora do ar, priorizamos o
+            atendimento e iniciamos a verificação no mesmo dia, até as 22h.
           </p>
         </section>
 
@@ -109,30 +131,29 @@ export default function TermosPage() {
             <li>
               <span className="check">✓</span>
               <span>
-                <strong>Sigilo:</strong> Dados do seu negócio, rotinas internas e acessos não são
+                <strong>Sigilo:</strong> dados do seu negócio, rotinas internas e acessos não são
                 compartilhados com terceiros.
               </span>
             </li>
             <li>
               <span className="check">✓</span>
               <span>
-                <strong>Uso exclusivo:</strong> Informações recebidas servem unicamente para
+                <strong>Uso exclusivo:</strong> as informações recebidas servem unicamente para
                 executar o serviço contratado.
               </span>
             </li>
             <li>
               <span className="check">✓</span>
               <span>
-                <strong>Senhas temporárias:</strong> Se precisar passar acesso de hospedagem ou
-                ferramentas para configuração, orientamos a troca da senha logo após a entrega.
+                <strong>Senhas temporárias:</strong> se for necessário compartilhar algum acesso
+                para configuração, orientamos a troca da senha logo após a conclusão.
               </span>
             </li>
             <li>
               <span className="check">✓</span>
               <span>
-                <strong>Estatísticas do site:</strong> Com o seu consentimento, usamos o Google
-                Analytics para saber quantas pessoas visitam o site e quais páginas acessam. Detalhes
-                na{" "}
+                <strong>Estatísticas do site:</strong> somente após o seu aceite, usamos o Google
+                Analytics para saber quantas pessoas visitam o site. Detalhes na{" "}
                 <Link href="/privacidade" style={{ color: "var(--hi)" }}>
                   Política de Privacidade e Cookies
                 </Link>
@@ -154,7 +175,7 @@ export default function TermosPage() {
               <span>
                 <strong>WhatsApp:</strong>{" "}
                 <a href={whatsapp} target="_blank" rel="noreferrer" style={{ color: "var(--hi)" }}>
-                  (48) 9635-6844
+                  (48) 99635-6844
                 </a>
               </span>
             </li>
@@ -182,7 +203,7 @@ export default function TermosPage() {
         <div className="subpage-cta-box">
           <h3>Quer iniciar um projeto com segurança?</h3>
           <p>
-            Chame pelo WhatsApp, Instagram ou e-mail. A gente tira suas dúvidas e alinha o escopo antes de fechar.
+            Chame pelo WhatsApp, Instagram ou e-mail. Esclarecemos suas dúvidas e alinhamos o escopo antes de iniciar.
           </p>
           <Link className="button button-light" href="/contato">
             Falar com a Priz <span>↗</span>

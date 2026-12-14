@@ -8,49 +8,49 @@ const processStages = [
   {
     step: "01",
     stageName: "Diagnóstico",
-    category: "Entendimento & Escopo",
-    title: "Você explica sua necessidade",
-    text: "Seja para criar ou ajustar um site, organizar seu Google Meu Negócio, cuidar do seu Instagram, automatizar rotinas ou subir um servidor. Mande áudios, referências ou conte sua dor: a gente traduz tudo em uma solução prática.",
+    category: "Conversa inicial",
+    title: "Entendemos a sua rotina",
+    text: "Em uma conversa inicial, por chamada, mensagem ou pessoalmente, conhecemos o funcionamento do seu negócio e as tarefas que mais consomem tempo. Em seguida, indicamos com transparência a solução mais adequada e o investimento necessário.",
     highlights: [
-      "Atendimento direto e sem intermediários",
-      "Você fala em português simples, a gente cuida da técnica",
-      "Alinhamento rápido e sem compromisso",
+      "Conversa gratuita e sem compromisso",
+      "Linguagem clara, sem termos técnicos desnecessários",
+      "Recomendação honesta, mesmo que seja aguardar",
     ],
   },
   {
     step: "02",
-    stageName: "Proposta",
-    category: "Planejamento & Prazos",
-    title: "A gente monta o plano claro",
-    text: "Enviamos uma proposta transparente com o escopo exato do serviço, cronograma e valores — seja para um projeto pontual ou para uma mensalidade de acompanhamento contínuo. Sem letras miúdas nem taxas surpresa.",
+    stageName: "Prévia",
+    category: "Validação",
+    title: "Apresentamos uma prévia",
+    text: "Com escopo e valores definidos por escrito, desenvolvemos uma prévia navegável para que você visualize a solução antes da conclusão e possamos ajustar cada detalhe com você.",
     highlights: [
-      "Escopo detalhado sem surpresas futuras",
-      "Cronograma e prazos realistas combinados antes",
-      "Condições justas para serviços pontuais ou mensais",
+      "Escopo e valores formalizados por escrito",
+      "Entrada de 50% somente após a aprovação da proposta",
+      "Ajustes na prévia inclusos",
     ],
   },
   {
     step: "03",
-    stageName: "Homologação",
-    category: "Validação & Ajustes",
-    title: "Você acompanha e valida",
-    text: "Apresentamos o trabalho antes de oficializar: a prévia navegável do site, a identidade visual do Instagram, os dados cadastrados no Google, o teste do fluxo de automação ou o ambiente do servidor. Você avalia e refinamos juntos.",
+    stageName: "Entrega",
+    category: "Publicação",
+    title: "Publicamos e orientamos o uso",
+    text: "Publicamos o sistema ou o site, realizamos os testes finais com você e apresentamos o uso no dia a dia. O restante do pagamento é feito somente após a sua aprovação.",
     highlights: [
-      "Ambiente de testes e prévias para sua revisão",
-      "Ajustes e refinamentos inclusos no escopo combinado",
-      "Nada vai ao ar ou entra em produção sem o seu aval",
+      "Testes finais realizados em conjunto",
+      "Orientação prática para você e sua equipe",
+      "Domínio próprio em seu nome ou endereço gratuito da Priz",
     ],
   },
   {
     step: "04",
-    stageName: "Entrega",
-    category: "Lançamento & Operação",
-    title: "Publicamos, Ativamos & Entregamos",
-    text: "Publicamos o site, ativamos a ficha no Google, iniciamos o cronograma do Instagram, ligamos as automações ou realizamos o deploy do servidor. Entregamos todos os acessos em suas mãos com suporte contínuo.",
+    stageName: "Acompanhamento",
+    category: "Continuidade",
+    title: "Cuidamos da continuidade",
+    text: "A mensalidade inclui hospedagem, backups, segurança e pequenos ajustes, com suporte direto sempre que precisar. Novas funcionalidades são orçadas à parte, sempre com a sua aprovação prévia.",
     highlights: [
-      "Entrega completa de acessos documentados em seu nome",
-      "Solução no ar, testada e pronta para seus clientes",
-      "Opção de acompanhamento mensal para manter tudo rodando liso",
+      "Hospedagem, backups e suporte inclusos",
+      "Atendimento direto com quem desenvolveu",
+      "Sem fidelidade ou multa de cancelamento",
     ],
   },
 ];
@@ -171,31 +171,31 @@ export default function Process() {
         {/* Top: Header e Barra de Navegação de Etapas */}
         <div className="process-track-header">
           <div className="section-heading process-heading">
-            <p className="eyebrow">Ciclo de desenvolvimento</p>
-            <h2>
-              Você sabe o que acontece <em>em cada etapa.</em>
-            </h2>
+            <p className="eyebrow">Como funciona</p>
+            <h2>Um processo claro, do primeiro contato à entrega.</h2>
           </div>
 
           {/* Barra de Progresso Interativa com 4 Estágios */}
-          <div className="process-progress-bar" role="tablist" aria-label="Etapas do ciclo estelar">
+          <nav className="process-progress-bar" aria-label="Etapas do processo">
             <div className="process-progress-fill" ref={progressFillRef} />
-            {processStages.map((stage, idx) => (
-              <button
-                key={stage.step}
-                type="button"
-                role="tab"
-                aria-selected={activeProcessStep === idx}
-                className={`process-step-tab ${activeProcessStep === idx ? "is-active" : ""} ${
-                  activeProcessStep > idx ? "is-passed" : ""
-                }`}
-                onClick={() => scrollToProcessStep(idx)}
-              >
-                <span className="step-tab-num">{stage.step}</span>
-                <span className="step-tab-name">{stage.stageName}</span>
-              </button>
-            ))}
-          </div>
+            <ol>
+              {processStages.map((stage, idx) => (
+                <li key={stage.step}>
+                  <button
+                    type="button"
+                    aria-current={activeProcessStep === idx ? "step" : undefined}
+                    className={`process-step-tab ${activeProcessStep === idx ? "is-active" : ""} ${
+                      activeProcessStep > idx ? "is-passed" : ""
+                    }`}
+                    onClick={() => scrollToProcessStep(idx)}
+                  >
+                    <span className="step-tab-num">{stage.step}</span>
+                    <span className="step-tab-name">{stage.stageName}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
 
         {/* Centro: Arena Cósmica + Card da Etapa Ativa */}
@@ -206,6 +206,7 @@ export default function Process() {
           </div>
 
           {/* Coluna Conteúdo: Informações Detalhadas com Transição Fluida */}
+          <div aria-live="polite">
           <div
             className="process-details-col swap-in"
             key={activeProcessStep}
@@ -223,6 +224,7 @@ export default function Process() {
                 </li>
               ))}
             </ul>
+          </div>
           </div>
         </div>
       </div>

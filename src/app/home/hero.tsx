@@ -38,13 +38,15 @@ export default function Hero() {
 
       <div className="hero-copy">
         <h1>
-          Seu projeto precisa de um{" "}
-          <span className="light-word">lugar na internet.</span>
+          Sistemas e sites sob medida{" "}
+          <span className="light-word">para o seu negócio.</span>
         </h1>
         <p className="hero-text">
-          A Priz resolve a presença digital e a parte técnica: criação e ajustes de sites, Google
-          Meu Negócio, gestão de Instagram, automações e servidores, para você focar no que faz o
-          seu negócio acontecer.
+          Agendamento online, acompanhamento de serviços, gestão de pedidos e sites para clínicas,
+          salões, oficinas e comércios da Grande Florianópolis.
+        </p>
+        <p style={{ margin: "12px 0 28px", fontFamily: "var(--display)", fontSize: "1.25rem", color: "var(--ink)" }}>
+          Projetos a partir de R$ 300.
         </p>
 
         <div className="hero-actions">
@@ -52,16 +54,19 @@ export default function Hero() {
             className="button button-light is-highlighted"
             href="/contato"
           >
-            Falar sobre meu projeto <span>↗</span>
+            Solicitar diagnóstico gratuito <span>↗</span>
           </Link>
           <a className="button button-quiet" href="#solucoes">
-            Conhecer serviços <span>↓</span>
+            Conhecer as soluções <span>↓</span>
           </a>
         </div>
+        <p style={{ marginTop: 24, fontSize: "0.8125rem", letterSpacing: "0.02em" }}>
+          Conversa inicial gratuita · Prévia antes da entrada · Sem fidelidade
+        </p>
       </div>
 
       <div className="hero-foot">
-        <span>Para pequenos negócios, comunidades e projetos independentes.</span>
+        <span>Atendimento presencial na Grande Florianópolis e remoto em todo o Brasil.</span>
         <a href="#processo">
           Entenda o processo <b>↓</b>
         </a>

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Priz · Presença digital e infraestrutura para pequenos negócios";
+export const alt = "Priz · Sistemas sob medida e sites para pequenos negócios";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,10 +24,10 @@ export default async function Image() {
       >
         <img src={`data:image/svg+xml;base64,${logo}`} width={194} height={100} alt="" />
         <div style={{ fontSize: 64, lineHeight: 1.1, letterSpacing: -2, marginTop: 56, maxWidth: 940 }}>
-          Presença digital e infraestrutura para pequenos negócios.
+          Sistemas sob medida e sites para pequenos negócios.
         </div>
         <div style={{ fontSize: 28, color: "#888882", marginTop: 28 }}>
-          Sites · Google · Instagram · Automações · Servidores
+          Agendamento · Pedidos · Orçamentos · Sites
         </div>
       </div>
     ),

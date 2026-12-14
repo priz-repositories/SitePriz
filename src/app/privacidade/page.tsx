@@ -22,18 +22,19 @@ export default function PrivacidadePage() {
         <p className="eyebrow">LGPD · Lei 13.709/2018</p>
         <h1 className="subpage-title">Privacidade & Cookies</h1>
         <p className="subpage-lead">
-          O que coletamos, por que coletamos e como você controla tudo isso. Atualizada em 14 de
-          outubro de 2026.
+          O que coletamos, por que coletamos e como você controla tudo isso. Atualizada em 25 de
+          novembro de 2026.
         </p>
       </div>
 
       <div className="subpage-body">
+        {/* TODO: incluir razão social e CNPJ quando houver */}
         <section className="subpage-section">
           <h2>1. Quem cuida dos seus dados</h2>
           <p>
-            A Priz, estúdio de presença digital e infraestrutura de Florianópolis (SC), é a
+            A Priz (Priz · Florianópolis/SC), estúdio de sistemas sob medida e sites, é a
             controladora dos dados tratados neste site. Para qualquer assunto sobre privacidade,
-            fale com a gente pelo e-mail{" "}
+            fale conosco pelo e-mail{" "}
             <a href={`mailto:${email}`} style={{ color: "var(--hi)" }}>
               {email}
             </a>
@@ -54,17 +55,31 @@ export default function PrivacidadePage() {
             </p>
           </div>
           <div className="subpage-card">
-            <h3>Quando você fala com a gente</h3>
+            <h3>Quando você entra em contato conosco</h3>
             <p>
-              O site não tem formulário. Se você nos chama por WhatsApp, e-mail ou Instagram,
-              recebemos o que você enviar: nome, telefone ou e-mail e o conteúdo da conversa.
-              Usamos isso apenas para responder, fazer orçamentos e prestar o serviço.
+              Em /contato, o formulário não envia dados à Priz: ele apenas abre o seu WhatsApp ou o
+              seu aplicativo de e-mail com a mensagem pronta. Recebemos somente o que você decidir
+              enviar: nome, tipo de negócio e a descrição da sua rotina. O mesmo vale se você nos
+              chamar diretamente por WhatsApp, e-mail ou Instagram. Usamos essas informações
+              apenas para responder, elaborar propostas e prestar o serviço.
             </p>
           </div>
         </section>
 
         <section className="subpage-section">
-          <h2>3. Por que podemos tratar esses dados</h2>
+          <h2>3. Dados dos clientes dos nossos clientes</h2>
+          <p>
+            Nos sistemas que desenvolvemos, o estabelecimento contratante é o controlador dos
+            dados de seus clientes e a Priz atua como operadora, tratando esses dados apenas
+            conforme as instruções do estabelecimento e o contrato. Coletamos somente o
+            necessário para o funcionamento do sistema, como nome, telefone e horário, sem dados
+            de saúde. Pedidos de titulares devem ser feitos ao estabelecimento, e nós o
+            apoiamos no atendimento.
+          </p>
+        </section>
+
+        <section className="subpage-section">
+          <h2>4. Por que podemos tratar esses dados</h2>
           <ul className="subpage-list">
             <li>
               <span className="check">✓</span>
@@ -91,7 +106,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="subpage-section">
-          <h2>4. Cookies</h2>
+          <h2>5. Cookies</h2>
           <p>
             Cookies são pequenos arquivos que o site guarda no seu navegador. Usamos apenas os
             cookies de análise do Google Analytics, e eles só são criados depois que você clica em
@@ -121,10 +136,10 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="subpage-section">
-          <h2>5. Com quem compartilhamos</h2>
+          <h2>6. Com quem compartilhamos</h2>
           <p>
             As estatísticas são processadas pelo Google (Google LLC), que pode armazenar dados em
-            servidores fora do Brasil, com as garantias previstas na LGPD para transferência
+            infraestrutura fora do Brasil, com as garantias previstas na LGPD para transferência
             internacional. Mais detalhes na{" "}
             <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noreferrer" style={{ color: "var(--hi)" }}>
               política de privacidade do Google
@@ -135,7 +150,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="subpage-section">
-          <h2>6. Por quanto tempo guardamos</h2>
+          <h2>7. Por quanto tempo guardamos</h2>
           <ul className="subpage-list">
             <li>
               <span className="check">✓</span>
@@ -155,7 +170,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="subpage-section">
-          <h2>7. Seus direitos</h2>
+          <h2>8. Seus direitos</h2>
           <p>
             Pela LGPD (art. 18), você pode pedir a qualquer momento: confirmação de que tratamos
             seus dados, acesso a eles, correção, anonimização, bloqueio ou exclusão, portabilidade,
@@ -173,7 +188,7 @@ export default function PrivacidadePage() {
         </section>
 
         <section className="subpage-section">
-          <h2>8. Mudanças nesta política</h2>
+          <h2>9. Mudanças nesta política</h2>
           <p>
             Se mudarmos o que coletamos, atualizamos esta página e a data no topo. Se a mudança
             envolver novos cookies, pedimos o seu consentimento de novo.
@@ -182,7 +197,7 @@ export default function PrivacidadePage() {
 
         <div className="subpage-cta-box">
           <h3>Ficou alguma dúvida sobre seus dados?</h3>
-          <p>Mande uma mensagem e a gente explica sem juridiquês.</p>
+          <p>Envie uma mensagem e esclareceremos em linguagem simples.</p>
           <Link className="button button-light" href="/contato">
             Falar com a Priz <span>↗</span>
           </Link>
