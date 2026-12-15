@@ -22,7 +22,7 @@ export const viewport = {
   maximumScale: 5,
 };
 
-const title = "Priz · Sistemas sob medida e sites para pequenos negócios · Florianópolis";
+const title = "Priz · Sistemas e sites sob medida para pequenos negócios";
 const description =
   "Sistemas sob medida (agendamento, pedidos, orçamentos, acompanhamento de serviços) e sites para pequenos negócios, com preço acessível.";
 
